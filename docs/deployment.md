@@ -70,4 +70,4 @@ npm run build
 npm run test
 ```
 
-`preflight` warns if no public contract address is configured. That warning is expected before the funded testnet deploy.
+`preflight` warns if no public contract address is configured. With the current Sepolia generated metadata, that warning should not appear unless deployment metadata is removed or overridden with an empty address.

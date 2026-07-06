@@ -4,6 +4,14 @@
 
 Parity NFT is a private NFT analytics room built for FHE BUIDL Mumbai by team primeT. Holders submit encrypted collection valuation signals and learn only their own percentile without anyone, including Parity, seeing the raw number.
 
+## Current status
+
+- Contract metadata is configured for Sepolia (`chainId 11155111`).
+- Contract address: `0x56e39f3fea48c10896799f8f3d23e1b91749090b`.
+- Explorer: https://sepolia.etherscan.io/address/0x56e39f3fea48c10896799f8f3d23e1b91749090b.
+- Hosted frontend and backend URLs are still pending.
+- The local app now shows contract readiness, network id, backend health, and a contract explorer link in the system panel.
+
 ## What Parity does
 
 Holders create or join a public collection signal, encrypt their private NFT valuation in the browser with the current `@cofhe/sdk` client, submit only ciphertext to a Fhenix-compatible smart contract, and receive only their own encrypted rank or percentile after the threshold is reached.
@@ -57,7 +65,7 @@ Checked on July 1, 2026.
 | Official compatibility table | Docs list `@fhenixprotocol/cofhe-contracts@0.1.3`, `@cofhe/sdk@0.5.2`, and plugin packages at `0.5.2`. | npm has newer stable versions, so this repo pins current npm `latest` releases. |
 | npm packages | `@fhenixprotocol/cofhe-contracts@0.1.4`, `@cofhe/sdk@0.6.0`, `@cofhe/hardhat-plugin@0.6.0`, `@cofhe/foundry-plugin@0.6.0`, `@cofhe/mock-contracts@0.6.0`. | Contracts use `@fhenixprotocol/cofhe-contracts@0.1.4`; app/test tooling uses CoFHE `0.6.0`. |
 | `FHE.sol` import | Current docs still show `import '@fhenixprotocol/cofhe-contracts/FHE.sol';`. | Contract uses that import. |
-| Supported public testnets | Sepolia, Arbitrum Sepolia, and Base Sepolia with API version `v1`. | Default deployment target is Arbitrum Sepolia because the starter repo keeps first-class tasks for it. |
+| Supported public testnets | Sepolia, Arbitrum Sepolia, and Base Sepolia with API version `v1`. | Generated deployment metadata currently targets Sepolia. |
 | `@cofhe/react` | A package exists at `0.6.0`, but the official React quick start still says the React helper is in development. | Frontend does not depend on `@cofhe/react`; it uses `@cofhe/sdk/web` directly. |
 | Browser examples | Current client setup docs connect the SDK to viem-shaped `PublicClient` and `WalletClient`; adapters exist for other stacks. | Frontend uses viem directly. |
 | Hardhat plugin | `@cofhe/hardhat-plugin@0.6.0` peers on `hardhat@^2`. | Contracts use Hardhat 2, not Hardhat 3. |
@@ -81,9 +89,9 @@ Sources re-checked:
 
 ## Smart contract
 
-- Network: pending deployment, default `arb-sepolia`.
-- Contract address: pending deployment.
-- Verification link: pending deployment.
+- Network: Sepolia (`eth-sepolia`, chain id `11155111`).
+- Contract address: `0x56e39f3fea48c10896799f8f3d23e1b91749090b`.
+- Explorer link: https://sepolia.etherscan.io/address/0x56e39f3fea48c10896799f8f3d23e1b91749090b.
 
 ## Frontend
 
@@ -155,7 +163,7 @@ The repo includes contract tests for deal lifecycle, encrypted bid acceptance, r
 
 ## Benchmarks
 
-See [docs/benchmarks.md](docs/benchmarks.md). Live network timings are pending until a funded deployer is configured.
+See [docs/benchmarks.md](docs/benchmarks.md). Local mock timings are recorded; live Sepolia timings still need a full three-wallet rehearsal.
 
 ## Deployment and demo readiness
 
@@ -178,7 +186,7 @@ See [docs/benchmarks.md](docs/benchmarks.md). Live network timings are pending u
 
 ## What "live" means here
 
-The target live build is a public testnet deployment plus a public frontend URL using real encrypted transactions. It is not a mainnet or production compliance system.
+The current live contract target is Sepolia. The target submission build still needs hosted frontend/backend URLs plus a rehearsed three-wallet flow using real encrypted transactions. It is not a mainnet or production compliance system.
 
 ## Security notes
 

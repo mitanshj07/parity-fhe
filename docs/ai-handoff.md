@@ -1,6 +1,6 @@
 # Parity AI Handoff
 
-Last updated from local workspace scan: 2026-07-04.
+Last updated from local workspace scan: 2026-07-06.
 
 This document is for future AI agents, maintainers, and reviewers who need to understand what has been built so far, why the code is shaped this way, and which privacy guarantees must not be weakened. If this document and source code ever disagree, source code wins, but update this document in the same change.
 
@@ -24,7 +24,7 @@ The repo implements the hackathon MVP for FHE BUIDL Mumbai:
 
 ## Current status
 
-The project is a local monorepo MVP. Public deployment is still pending.
+The project is a monorepo MVP with Sepolia contract metadata configured. Hosted frontend/backend URLs and final live demo rehearsal are still pending.
 
 Known current state:
 
@@ -33,8 +33,9 @@ Known current state:
 - Backend tests use Fastify injection and the in-memory Supabase fallback.
 - Frontend tests cover key privacy/demo UI states with mocked callbacks.
 - `docs/progress.md` records the latest verification pass as passing for `npm run build`, `npm run test`, `npm run typecheck`, and `npm run lint`.
-- `frontend/src/lib/generated/deployment.ts` currently points at local `hardhat` metadata with `address: null`.
-- Live public testnet deployment, live URLs, explorer verification, and final judge rehearsal remain pending.
+- `frontend/src/lib/generated/deployment.ts` currently points at Sepolia (`eth-sepolia`, chain id `11155111`) with address `0x56e39f3fea48c10896799f8f3d23e1b91749090b`.
+- The frontend system panel surfaces contract readiness, backend health, chain id, and the explorer link.
+- Hosted live URLs, explorer verification status, live timing measurements, and final judge rehearsal remain pending.
 
 ## Repository map
 
@@ -115,7 +116,7 @@ The backend is deliberately outside that path.
 | Backend | Fastify + Zod | Small, strict, easy to test, explicit privacy guard. |
 | Storage | Supabase metadata tables with in-memory fallback | Real deployment can use Supabase, while local dev/test works without credentials. |
 | Generated artifacts | Contract ABI and deployment metadata exported to `frontend/src/lib/generated` | Keeps frontend ABI aligned with encrypted input and handle types. |
-| Default network | Arbitrum Sepolia | It is one of the supported public testnets and the starter repo has first-class tasks for it. |
+| Current generated network | Sepolia | `frontend/src/lib/generated/deployment.ts` points at the Sepolia deployment; Arbitrum Sepolia and Base Sepolia remain supported alternatives. |
 
 ## Privacy invariants
 
@@ -434,7 +435,7 @@ npm run export:frontend
 or after deployment:
 
 ```bash
-npm run deploy:arb-sepolia
+npm run deploy:eth-sepolia
 ```
 
 The generated ABI matters because CoFHE encrypted inputs and encrypted handles must be represented with the exact ABI shapes expected by viem:
@@ -458,7 +459,7 @@ Contract env:
 PRIVATE_KEY=
 RPC_URL=
 ETHERSCAN_API_KEY=
-CHAIN_NAME=arb-sepolia
+CHAIN_NAME=sepolia
 ```
 
 Backend env:
@@ -480,9 +481,9 @@ Frontend env:
 
 ```env
 VITE_CONTRACT_ADDRESS=
-VITE_CHAIN_ID=421614
-VITE_CHAIN_NAME=arb-sepolia
-VITE_PUBLIC_RPC_URL=https://sepolia-rollup.arbitrum.io/rpc
+VITE_CHAIN_ID=11155111
+VITE_CHAIN_NAME=sepolia
+VITE_PUBLIC_RPC_URL=https://...
 VITE_BACKEND_URL=http://localhost:3001
 ```
 
@@ -570,10 +571,10 @@ Short version:
 
    ```bash
    npm run compile:contracts
-   npm run deploy:arb-sepolia
+   npm run deploy:eth-sepolia
    ```
 
-3. Confirm `contracts/deployments/arb-sepolia.json` exists.
+3. Confirm `contracts/deployments/eth-sepolia.json` exists.
 4. Confirm `frontend/src/lib/generated/deployment.ts` contains the deployed address.
 5. Configure hosted frontend/backend env.
 6. Run:
@@ -604,9 +605,9 @@ Judge-facing path:
 
 ## Known limitations and pending work
 
-- No public testnet deployment address is configured yet.
-- No hosted frontend or backend URLs are configured yet.
-- Live Arbitrum Sepolia timings are pending.
+- Sepolia contract metadata is configured, but hosted frontend/backend URLs are not configured yet.
+- Live Sepolia timings are pending.
+- Final three-wallet public testnet rehearsal is pending.
 - Supabase credentials are not configured locally; backend uses in-memory fallback.
 - AI is deterministic local logic by design in the MVP. Adding a real provider requires preserving sanitized-only payloads.
 - Frontend tests do not run real wallet encryption in a browser.

@@ -30,5 +30,6 @@ describe("HomePage", () => {
 
     expect(screen.getByText(problemStatement)).toBeInTheDocument();
     expect(screen.getByText(/Private NFT floor analytics/i)).toBeInTheDocument();
+    expect(screen.getByText("Contract address needed")).toBeInTheDocument();
   });
 });

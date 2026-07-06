@@ -7,7 +7,7 @@
 - [ ] Pitch deck link is accessible.
 - [ ] Frontend live URL is accessible.
 - [ ] Backend health URL returns `ok: true`.
-- [ ] Contract address is deployed on a supported public testnet.
+- [x] Contract address is deployed on a supported public testnet.
 
 ## Privacy Proof
 

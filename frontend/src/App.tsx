@@ -279,6 +279,8 @@ export function App() {
     contractConfigured: hasContract,
     contractAddress: hasContract ? activeContractAddress : undefined,
     contractNetwork: PARITY_DEPLOYMENT.network,
+    contractChainId: PARITY_DEPLOYMENT.chainId,
+    contractExplorerUrl: PARITY_DEPLOYMENT.explorerUrl,
     defaultLabel: scenarioLabel, deal, steps, ciphertextPreview, auditEvents, aiPayload,
     result, interpretation, busy, operation,
     onConnectWallet: async () => { await withOperation("Connect wallet", "Requesting wallet account access.", connect); },

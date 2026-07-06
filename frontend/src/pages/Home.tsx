@@ -28,6 +28,8 @@ type Props = {
   contractConfigured: boolean;
   contractAddress?: `0x${string}`;
   contractNetwork?: string;
+  contractChainId?: number | null;
+  contractExplorerUrl?: string | null;
   defaultLabel: string;
   deal?: DealInfo;
   steps: EncryptionStep[];
@@ -52,11 +54,14 @@ type Props = {
 
 export function HomePage({
   wallet, walletError, backendStatus, contractConfigured, contractAddress, contractNetwork,
-  defaultLabel, deal, steps, ciphertextPreview, auditEvents, aiPayload, result, interpretation,
+  contractChainId, contractExplorerUrl, defaultLabel, deal, steps, ciphertextPreview, auditEvents, aiPayload, result, interpretation,
   busy, operation, onConnectWallet, onCreateDeal, onNormalizeTag, onJoinDeal, onSubmitBid,
   onTriggerRanking, onReveal, onInterpret, onUnauthorizedAttempt, onRefreshAudit
 }: Props) {
   const disabled = busy || !wallet.connected || !contractConfigured;
+  const readinessLabel = contractConfigured
+    ? `${contractNetwork ?? "Testnet"} contract ready`
+    : "Contract address needed";
 
   return (
     <main className="screen">
@@ -64,7 +69,7 @@ export function HomePage({
         <div>
           <div className="heroBadge">
             <span className="heroBadge__dot" />
-            <span>Live on Testnet</span>
+            <span>{readinessLabel}</span>
           </div>
           <p className="eyebrow">Parity NFT / FHE BUIDL Mumbai / Encrypted Analytics</p>
           <GlitchText text="Private NFT floor analytics" className="heroTitle" />
@@ -96,6 +101,8 @@ export function HomePage({
             contractConfigured={contractConfigured}
             contractAddress={contractAddress}
             network={contractNetwork}
+            chainId={contractChainId}
+            explorerUrl={contractExplorerUrl}
           />
         </ScrollReveal>
         <ScrollReveal delay={210}>

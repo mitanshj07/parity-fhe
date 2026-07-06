@@ -381,3 +381,36 @@
 ### Risks before next milestone
 
 - Judges may see legacy event names such as `BidSubmitted` in the raw ABI or explorer, so narrate them as the deployed primitive carrying encrypted NFT valuation signals.
+
+## Demo readiness status panel
+
+### What now works
+
+- The home hero no longer claims generic testnet readiness when no contract address is configured.
+- The system panel now shows backend health, generated deployment network, chain id, deployed contract address, and an explorer link when available.
+- Frontend tests cover the readiness fallback and deployed metadata display.
+- README status now matches the generated Sepolia deployment metadata.
+- `npm run preflight`, `npm run lint`, `npm run typecheck`, `npm run build`, and `npm test` pass after the change.
+- `docs/benchmarks.md` records the latest local Hardhat CoFHE mock timings from this verification run.
+
+### What is still broken
+
+- Hosted frontend and backend URLs are still pending.
+- A full three-wallet Sepolia rehearsal has not been recorded in this workspace.
+
+### What is still mocked
+
+- Frontend tests still mock wallet/browser encryption and do not exercise live wallet permits.
+
+### What is live
+
+- Sepolia contract metadata is configured for `0x56e39f3fea48c10896799f8f3d23e1b91749090b`.
+- Local frontend readiness UI is updated.
+
+### Deviations from the original prompt
+
+- None. This improves public demo clarity without changing the encrypted contract path.
+
+### Risks before next milestone
+
+- Backend health can be offline while contract actions still work; demo narration should distinguish metadata helpers from the privacy-critical on-chain path.
