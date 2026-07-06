@@ -1,0 +1,37 @@
+{
+  "name": "@parity/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "lint": "solhint 'contracts/**/*.sol'",
+    "typecheck": "tsc --noEmit",
+    "deploy:arb-sepolia": "hardhat run scripts/deploy.ts --network arb-sepolia",
+    "deploy:eth-sepolia": "hardhat run scripts/deploy.ts --network eth-sepolia",
+    "export:frontend": "hardhat run scripts/export-frontend-artifacts.ts",
+    "benchmark": "hardhat test test/benchmark.test.ts"
+  },
+  "dependencies": {
+    "@cofhe/hardhat-plugin": "0.6.0",
+    "@cofhe/mock-contracts": "0.6.0",
+    "@cofhe/sdk": "0.6.0",
+    "@fhenixprotocol/cofhe-contracts": "0.1.4",
+    "@openzeppelin/contracts": "^5.0.2"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.0",
+    "@nomicfoundation/hardhat-ethers": "^3.1.2",
+    "@types/chai": "^4.3.20",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.19.17",
+    "chai": "^4.5.0",
+    "dotenv": "^16.6.1",
+    "ethers": "^6.16.0",
+    "hardhat": "^2.27.0",
+    "solhint": "^5.2.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

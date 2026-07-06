@@ -1,0 +1,27 @@
+{
+  "name": "parity",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Parity private B2B bid benchmarking room for FHE BUIDL Mumbai.",
+  "workspaces": [
+    "contracts",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "compile:contracts": "npm run compile -w contracts && npm run export:frontend",
+    "deploy:arb-sepolia": "npm run deploy:arb-sepolia -w contracts && npm run export:frontend",
+    "deploy:eth-sepolia": "npm run deploy:eth-sepolia -w contracts && npm run export:frontend",
+    "export:frontend": "npm run export:frontend -w contracts",
+    "preflight": "node scripts/preflight.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

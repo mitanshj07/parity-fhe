@@ -1,0 +1,9 @@
+{
+  "extends": "solhint:recommended",
+  "rules": {
+    "compiler-version": ["warn", "^0.8.28"],
+    "func-name-mixedcase": "off",
+    "not-rely-on-time": "off",
+    "no-global-import": "off"
+  }
+}
