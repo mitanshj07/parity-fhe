@@ -13,7 +13,7 @@ import {
   PARITY_DEPLOYMENT,
   contractIsConfigured
 } from "./lib/contract";
-import { publicClient, walletClient } from "./lib/viem";
+import { publicClient, walletClient, walletMatchesAppChain } from "./lib/viem";
 import { createDealTag, fetchHealth, interpretResult, joinDealTag, normalizeTag } from "./lib/api";
 import { dealIdForLabel, formatAddress } from "./lib/validation";
 import { decryptPercentile, encryptBid } from "./lib/cofhe";
@@ -53,7 +53,8 @@ export function App() {
   const activeContractAddress = CONTRACT_ADDRESS;
 
   const hasContract = contractIsConfigured(activeContractAddress);
-  const disabled = busy || !wallet.connected || !hasContract;
+  const walletOnTargetChain = walletMatchesAppChain(wallet.chainId);
+  const disabled = busy || !wallet.connected || !hasContract || !walletOnTargetChain;
   const client = useMemo(() => publicClient(), []);
 
   useEffect(() => {

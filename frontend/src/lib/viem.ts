@@ -8,6 +8,10 @@ export function appChain() {
   return SUPPORTED_CHAINS.find((chain) => chain.id === chainId) ?? sepolia;
 }
 
+export function walletMatchesAppChain(chainId?: number) {
+  return chainId === appChain().id;
+}
+
 export function publicClient() {
   const chain = appChain();
   const rpcUrl = import.meta.env.VITE_PUBLIC_RPC_URL || chain.rpcUrls.default.http[0];

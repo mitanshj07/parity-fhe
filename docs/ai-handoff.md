@@ -35,6 +35,7 @@ Known current state:
 - `docs/progress.md` records the latest verification pass as passing for `npm run build`, `npm run test`, `npm run typecheck`, and `npm run lint`.
 - `frontend/src/lib/generated/deployment.ts` currently points at Sepolia (`eth-sepolia`, chain id `11155111`) with address `0x56e39f3fea48c10896799f8f3d23e1b91749090b`.
 - The frontend system panel surfaces contract readiness, backend health, chain id, and the explorer link.
+- Frontend write actions are disabled until the connected wallet matches the configured deployment chain.
 - Hosted live URLs, explorer verification status, live timing measurements, and final judge rehearsal remain pending.
 
 ## Repository map

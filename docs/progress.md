@@ -234,6 +234,34 @@
 
 - `npm install` reported dependency audit findings in transitive packages. Do not force upgrades until CoFHE/Hardhat compatibility is checked.
 
+## Wrong-chain action guard
+
+### What now works
+
+- Frontend write and contract-event actions are disabled unless the connected wallet is on the configured deployment chain.
+- The network panel now shows the configured target chain and explains when browser network switching is unavailable.
+- Home page readiness copy changes to a chain-switch prompt when a wallet is connected to a different chain.
+
+### What is still broken
+
+- Hosted frontend and backend URLs are still pending.
+
+### What is still mocked
+
+- Frontend tests mock wallet state and do not exercise a real injected wallet network switch.
+
+### What is live
+
+- Local frontend guardrail and documentation.
+
+### Deviations from the original prompt
+
+- None for this milestone.
+
+### Risks before next milestone
+
+- A live browser rehearsal should confirm wallet provider error copy for rejected or unsupported chain switches.
+
 ## Deployment readiness and generated artifacts
 
 ### What now works

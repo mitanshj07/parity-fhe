@@ -10,7 +10,8 @@ Parity NFT is a private NFT analytics room built for FHE BUIDL Mumbai by team pr
 - Contract address: `0x56e39f3fea48c10896799f8f3d23e1b91749090b`.
 - Explorer: https://sepolia.etherscan.io/address/0x56e39f3fea48c10896799f8f3d23e1b91749090b.
 - Hosted frontend and backend URLs are still pending.
-- The local app now shows contract readiness, network id, backend health, and a contract explorer link in the system panel.
+- The local app shows contract readiness, configured network id, backend health, and a contract explorer link in the system panel.
+- Wallet write actions stay locked until the connected wallet matches the configured contract chain.
 
 ## What Parity does
 
@@ -133,6 +134,25 @@ npm run build
 npm test
 ```
 
+Recommended full local check before a demo or PR:
+
+```bash
+npm run preflight
+npm run build
+npm test
+npm run typecheck
+npm run lint
+```
+
+To run the app locally, start the backend and frontend in separate terminals:
+
+```bash
+npm run dev:backend
+npm run dev:frontend
+```
+
+Open `http://localhost:5173`, connect a browser wallet, and switch it to the configured chain shown in the network panel before creating or joining a room.
+
 Contracts:
 
 ```bash
@@ -187,6 +207,13 @@ See [docs/benchmarks.md](docs/benchmarks.md). Local mock timings are recorded; l
 ## What "live" means here
 
 The current live contract target is Sepolia. The target submission build still needs hosted frontend/backend URLs plus a rehearsed three-wallet flow using real encrypted transactions. It is not a mainnet or production compliance system.
+
+## Runtime guardrails
+
+- Contract writes are disabled when the wallet is disconnected, the contract address is missing, or the wallet chain does not match the configured deployment chain.
+- The frontend submits only encrypted `InEuint64` inputs to the contract.
+- Backend metadata routes and AI routes remain outside the privacy-critical encrypted ranking path.
+- The AI payload inspector should show only public labels or the caller's already-revealed own result.
 
 ## Security notes
 

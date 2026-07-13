@@ -20,6 +20,7 @@ import { ThreeWalletDemo } from "../components/ThreeWalletDemo";
 import { TypeWriter } from "../components/TypeWriter";
 import { UnauthorizedReadDebugger } from "../components/UnauthorizedReadDebugger";
 import { WalletConnect } from "../components/WalletConnect";
+import { appChain, walletMatchesAppChain } from "../lib/viem";
 
 type Props = {
   wallet: WalletState;
@@ -58,9 +59,13 @@ export function HomePage({
   busy, operation, onConnectWallet, onCreateDeal, onNormalizeTag, onJoinDeal, onSubmitBid,
   onTriggerRanking, onReveal, onInterpret, onUnauthorizedAttempt, onRefreshAudit
 }: Props) {
-  const disabled = busy || !wallet.connected || !contractConfigured;
+  const targetChain = appChain();
+  const walletOnTargetChain = walletMatchesAppChain(wallet.chainId);
+  const disabled = busy || !wallet.connected || !contractConfigured || !walletOnTargetChain;
   const readinessLabel = contractConfigured
-    ? `${contractNetwork ?? "Testnet"} contract ready`
+    ? wallet.connected && !walletOnTargetChain
+      ? `Switch wallet to ${targetChain.name}`
+      : `${contractNetwork ?? "Testnet"} contract ready`
     : "Contract address needed";
 
   return (
@@ -157,7 +162,7 @@ export function HomePage({
           <AiPayloadInspector payload={aiPayload} />
         </ScrollReveal>
         <ScrollReveal delay={630}>
-          <AuditTimeline events={auditEvents} disabled={busy || !deal || !contractConfigured} onRefresh={onRefreshAudit} />
+          <AuditTimeline events={auditEvents} disabled={disabled || !deal} onRefresh={onRefreshAudit} />
         </ScrollReveal>
         <ScrollReveal delay={700}>
           <ThreeWalletDemo />
