@@ -3,7 +3,10 @@ import { AuditTimeline } from "../components/AuditTimeline";
 import { BidSubmissionPanel } from "../components/BidSubmissionPanel";
 import { ComputationStatus } from "../components/ComputationStatus";
 import { DealInfoCard } from "../components/DealInfoCard";
+import { DealTagCreator } from "../components/DealTagCreator";
+import { DealTagJoiner } from "../components/DealTagJoiner";
 import { EncryptionVisualizer } from "../components/EncryptionVisualizer";
+import { GlowCard } from "../components/GlowCard";
 import { OperationStatusPanel } from "../components/OperationStatusPanel";
 import { ResultReveal } from "../components/ResultReveal";
 import { ScrollReveal } from "../components/ScrollReveal";
@@ -11,13 +14,18 @@ import { UnauthorizedReadDebugger } from "../components/UnauthorizedReadDebugger
 
 type Props = {
   deal?: DealInfo;
+  defaultLabel: string;
   steps: EncryptionStep[];
   ciphertextPreview?: string;
   auditEvents: AuditEvent[];
   result?: RevealedResult;
   interpretation?: string;
   disabled?: boolean;
+  setupDisabledReason?: string;
   operation: OperationStatus;
+  onCreateDeal: (label: string, threshold: number, maxPool: number) => Promise<void>;
+  onNormalizeTag: (label: string) => Promise<void>;
+  onJoinDeal: (dealId: `0x${string}`) => Promise<void>;
   onSubmitBid: (value: string) => Promise<void>;
   onTriggerRanking: () => Promise<void>;
   onReveal: () => Promise<void>;
@@ -27,15 +35,23 @@ type Props = {
 };
 
 export function DealRoomPage({
-  deal, steps, ciphertextPreview, auditEvents, result, interpretation,
-  disabled, operation, onSubmitBid, onTriggerRanking, onReveal, onInterpret,
+  deal, defaultLabel, steps, ciphertextPreview, auditEvents, result, interpretation,
+  disabled, setupDisabledReason, operation, onCreateDeal, onNormalizeTag, onJoinDeal,
+  onSubmitBid, onTriggerRanking, onReveal, onInterpret,
   onUnauthorizedAttempt, onRefreshAudit
 }: Props) {
+  const setupDisabled = Boolean(disabled || deal);
+
   return (
     <main className="screen">
       <section className="pageHeader">
         <p className="eyebrow">NFT analytics room</p>
         <h1>{deal?.label ?? "No collection selected"}</h1>
+        <p className="problem">
+          {deal
+            ? "Submit an encrypted signal, wait for the threshold, then reveal only your own result."
+            : "Create or join a public collection room here before any encrypted NFT valuation signal can be submitted."}
+        </p>
       </section>
       <section className="mainGrid stagger">
         <ScrollReveal delay={0}>
@@ -44,6 +60,42 @@ export function DealRoomPage({
         <ScrollReveal delay={70}>
           <OperationStatusPanel operation={operation} />
         </ScrollReveal>
+        {!deal ? (
+          <>
+            <ScrollReveal delay={140} className="wideReveal">
+              <GlowCard>
+                <section className="panel roomSetupPanel">
+                  <p className="eyebrow">Room setup</p>
+                  <h2>Pick a collection room before the private flow starts</h2>
+                  <p className="muted">
+                    Room labels, ids, holder addresses, and counts are public coordination metadata.
+                    Valuation signals stay local until browser encryption produces an encrypted input.
+                  </p>
+                  <div className="roomSetupChecklist" aria-label="Room setup checklist">
+                    <span className={setupDisabledReason ? "pending" : "ready"}>
+                      {setupDisabledReason ?? "Wallet, contract, and network are ready"}
+                    </span>
+                    <span>Create or join a room</span>
+                    <span>Submit encrypted NFT signal</span>
+                    <span>Reveal only your own result</span>
+                  </div>
+                </section>
+              </GlowCard>
+            </ScrollReveal>
+            <ScrollReveal delay={210}>
+              <DealTagCreator
+                key={defaultLabel}
+                defaultLabel={defaultLabel}
+                disabled={setupDisabled}
+                onCreate={onCreateDeal}
+                onNormalize={onNormalizeTag}
+              />
+            </ScrollReveal>
+            <ScrollReveal delay={280}>
+              <DealTagJoiner disabled={setupDisabled} onJoin={onJoinDeal} />
+            </ScrollReveal>
+          </>
+        ) : null}
         <ScrollReveal delay={140}>
           <BidSubmissionPanel disabled={disabled || !deal} onSubmitBid={onSubmitBid} />
         </ScrollReveal>

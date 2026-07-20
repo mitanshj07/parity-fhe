@@ -13,7 +13,7 @@ import {
   PARITY_DEPLOYMENT,
   contractIsConfigured
 } from "./lib/contract";
-import { publicClient, walletClient, walletMatchesAppChain } from "./lib/viem";
+import { appChain, publicClient, walletClient, walletMatchesAppChain } from "./lib/viem";
 import { createDealTag, fetchHealth, interpretResult, joinDealTag, normalizeTag } from "./lib/api";
 import { dealIdForLabel, formatAddress } from "./lib/validation";
 import { decryptPercentile, encryptBid } from "./lib/cofhe";
@@ -55,6 +55,15 @@ export function App() {
   const hasContract = contractIsConfigured(activeContractAddress);
   const walletOnTargetChain = walletMatchesAppChain(wallet.chainId);
   const disabled = busy || !wallet.connected || !hasContract || !walletOnTargetChain;
+  const roomSetupDisabledReason = !wallet.connected
+    ? "Connect a wallet to create or join a room"
+    : !hasContract
+      ? "Configure a contract address before room actions"
+      : !walletOnTargetChain
+        ? `Switch wallet to ${appChain().name} before room actions`
+        : busy
+          ? "Wait for the current operation to finish"
+          : undefined;
   const client = useMemo(() => publicClient(), []);
 
   useEffect(() => {
@@ -309,9 +318,12 @@ export function App() {
       {page === "home" ? <HomePage {...pageProps} /> : null}
       {page === "room" ? (
         <DealRoomPage
-          deal={deal} steps={steps} ciphertextPreview={ciphertextPreview}
+          deal={deal} defaultLabel={scenarioLabel} steps={steps} ciphertextPreview={ciphertextPreview}
           auditEvents={auditEvents} result={result} interpretation={interpretation}
-          disabled={disabled} operation={operation}
+          disabled={disabled} setupDisabledReason={roomSetupDisabledReason} operation={operation}
+          onCreateDeal={async (label, threshold, maxPool) => { await withOperation("Create NFT room", "Creating collection analytics metadata on-chain.", () => createDeal(label, threshold, maxPool)); }}
+          onNormalizeTag={async (label) => { await withOperation("Normalize collection", "Checking public label similarity without private valuation data.", () => normalizeDealTag(label)); }}
+          onJoinDeal={async (dealId) => { await withOperation("Join NFT room", "Joining the selected public collection room.", () => joinDeal(dealId)); }}
           onSubmitBid={async (value) => { await withOperation("Submit encrypted NFT signal", "Encrypting locally and submitting ciphertext on-chain.", () => submitBid(value)); }}
           onTriggerRanking={async () => { await withOperation("Compute encrypted analytics", "Computing encrypted pairwise NFT percentile on-chain.", triggerRanking); }}
           onReveal={async () => { await withOperation("Reveal own result", "Decrypting only the connected wallet's permitted handle.", revealMine); }}

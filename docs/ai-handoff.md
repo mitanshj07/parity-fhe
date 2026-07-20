@@ -1,6 +1,6 @@
 # Parity AI Handoff
 
-Last updated from local workspace scan: 2026-07-06.
+Last updated from local workspace scan: 2026-07-20.
 
 This document is for future AI agents, maintainers, and reviewers who need to understand what has been built so far, why the code is shaped this way, and which privacy guarantees must not be weakened. If this document and source code ever disagree, source code wins, but update this document in the same change.
 
@@ -32,10 +32,12 @@ Known current state:
 - Contract tests use Hardhat plus CoFHE mocks.
 - Backend tests use Fastify injection and the in-memory Supabase fallback.
 - Frontend tests cover key privacy/demo UI states with mocked callbacks.
+- Frontend tests include Room-tab empty setup, ready create action, and active-room behavior.
 - `docs/progress.md` records the latest verification pass as passing for `npm run build`, `npm run test`, `npm run typecheck`, and `npm run lint`.
 - `frontend/src/lib/generated/deployment.ts` currently points at Sepolia (`eth-sepolia`, chain id `11155111`) with address `0x56e39f3fea48c10896799f8f3d23e1b91749090b`.
 - The frontend system panel surfaces contract readiness, backend health, chain id, and the explorer link.
 - Frontend write actions are disabled until the connected wallet matches the configured deployment chain.
+- The focused Room page can create or join a public collection room when none is selected, then switches into the encrypted signal workflow.
 - Hosted live URLs, explorer verification status, live timing measurements, and final judge rehearsal remain pending.
 
 ## Repository map
@@ -334,7 +336,9 @@ Pages:
   - Wallet, network, system status, deal creation/joining, encrypted bid submission, computation status, reveal, unauthorized read proof, AI payload proof, audit timeline, and demo card.
 
 - `frontend/src/pages/DealRoom.tsx`
-  - Focused room view after a deal is selected.
+  - Focused room view.
+  - Before a deal is selected, it shows setup blockers plus create/join controls for public collection metadata.
+  - After a deal is selected, it shows the encrypted bid, computation, result reveal, unauthorized-read, and audit panels.
 
 - `frontend/src/pages/PrivacyProof.tsx`
   - Explains who sees what, metadata-only schema, event privacy, and sanitized AI payloads.
@@ -533,6 +537,7 @@ Frontend tests cover:
 - Wallet disconnected state.
 - Deal info display without bid leakage.
 - AI payload inspector without private values.
+- Focused Room setup and active-room states.
 - Encryption progress UI.
 - Operation status error and transaction hash display.
 - Unauthorized read denied state.

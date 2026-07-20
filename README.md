@@ -17,6 +17,11 @@ Parity NFT is a private NFT analytics room built for FHE BUIDL Mumbai by team pr
 
 Holders create or join a public collection signal, encrypt their private NFT valuation in the browser with the current `@cofhe/sdk` client, submit only ciphertext to a Fhenix-compatible smart contract, and receive only their own encrypted rank or percentile after the threshold is reached.
 
+The app has two working entry points:
+
+- **Home** is the full judge-facing walkthrough with wallet, network, system status, proof panels, and demo helpers.
+- **Room** is the focused execution view. It now includes room setup controls when no collection is active, then switches into bid submission, encrypted computation, result reveal, unauthorized-read proof, and audit refresh.
+
 ## What is encrypted
 
 - Raw NFT valuation signals submitted as `InEuint64`.
@@ -152,6 +157,14 @@ npm run dev:frontend
 ```
 
 Open `http://localhost:5173`, connect a browser wallet, and switch it to the configured chain shown in the network panel before creating or joining a room.
+
+Fast demo path:
+
+1. Start the backend and frontend.
+2. Use **Home** to confirm backend health, contract address, and target chain.
+3. Open **Room** and create or join a collection room.
+4. Submit only encrypted NFT signals after the wallet is connected to the configured chain.
+5. Trigger ranking at the threshold, reveal the connected wallet's own result, then run the unauthorized-read proof.
 
 Contracts:
 

@@ -572,6 +572,54 @@ a { color: var(--accent); text-decoration: none; }
   grid-column: span 2;
 }
 
+.wideReveal {
+  grid-column: span 2;
+}
+
+.roomSetupPanel {
+  min-height: 240px;
+}
+
+.roomSetupChecklist {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.roomSetupChecklist span {
+  position: relative;
+  min-height: 40px;
+  padding: 11px 14px 11px 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.roomSetupChecklist span::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 15px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan-glow);
+}
+
+.roomSetupChecklist span.ready::before {
+  background: var(--success);
+  box-shadow: 0 0 12px var(--success-glow);
+}
+
+.roomSetupChecklist span.pending::before {
+  background: var(--warn);
+  box-shadow: 0 0 12px var(--warn-dim);
+}
+
 /* Panel Variants */
 .okPanel {
   border-color: rgba(34, 197, 94, 0.2);
@@ -1958,7 +2006,8 @@ tbody tr:hover td {
     grid-template-columns: 1fr;
   }
 
-  .panel.wide {
+  .panel.wide,
+  .wideReveal {
     grid-column: span 1;
   }
 

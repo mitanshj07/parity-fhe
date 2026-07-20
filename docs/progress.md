@@ -258,6 +258,33 @@
 
 - None for this milestone.
 
+## Focused Room setup flow
+
+### What now works
+
+- The Room tab is usable before a deal is selected.
+- It shows setup blockers for disconnected wallets, missing contract configuration, wrong wallet chain, or an in-flight operation.
+- It exposes the public collection create/join controls directly in the focused room view.
+- After a deal is active, the Room tab hides setup controls and keeps the encrypted bid, ranking, own-result reveal, unauthorized-read proof, and audit panels focused on that room.
+- Frontend tests cover the empty-room setup state, ready-wallet room creation, and active-room state.
+- Verified on 2026-07-20 with `npm run preflight`, `npm run build`, `npm test`, `npm run typecheck`, and `npm run lint`.
+
+### What is still broken
+
+- Hosted frontend and backend URLs are still pending.
+
+### What is still mocked
+
+- Frontend tests mock callbacks and do not exercise a real injected wallet, CoFHE browser encryption, or public network transaction.
+
+### What is live
+
+- Local frontend implementation and tests.
+
+### Deviations from the original prompt
+
+- None for this milestone.
+
 ### Risks before next milestone
 
 - A live browser rehearsal should confirm wallet provider error copy for rejected or unsupported chain switches.
