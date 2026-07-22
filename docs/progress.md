@@ -469,3 +469,36 @@
 ### Risks before next milestone
 
 - Backend health can be offline while contract actions still work; demo narration should distinguish metadata helpers from the privacy-critical on-chain path.
+
+## NFT signal input guardrails
+
+### What now works
+
+- The encrypted NFT signal panel now includes quick demo presets for cautious, base, and bullish holder scores.
+- The form normalizes separators such as commas, underscores, and spaces before encryption.
+- Empty, fractional, non-numeric, zero, and greater-than-`uint64` inputs are rejected in the browser before the encryption button can run.
+- `frontend/src/lib/cofhe.ts` reuses the same validation before calling `Encryptable.uint64`, so non-UI callers get the same guard.
+- Focused frontend tests cover preset selection, separator normalization, invalid input blocking, zero rejection, non-whole rejection, and `uint64` overflow rejection.
+- Verified on 2026-07-22 with `npm run preflight`, `npm run build`, `npm test`, `npm run typecheck`, and `npm run lint`.
+
+### What is still broken
+
+- Hosted frontend and backend URLs are still pending.
+- A full three-wallet Sepolia rehearsal has not been recorded in this workspace.
+
+### What is still mocked
+
+- Frontend tests mock callbacks and do not exercise a real injected wallet, browser CoFHE encryption, or public network transaction.
+
+### What is live
+
+- Local frontend implementation and tests.
+- Sepolia contract metadata remains configured for `0x56e39f3fea48c10896799f8f3d23e1b91749090b`.
+
+### Deviations from the original prompt
+
+- None. This is a browser UX guard around the same encrypted `uint64` contract input.
+
+### Risks before next milestone
+
+- Live browser testing should still confirm the CoFHE SDK surfaces permit/encryption errors clearly after the local input passes validation.

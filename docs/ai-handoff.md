@@ -1,6 +1,6 @@
 # Parity AI Handoff
 
-Last updated from local workspace scan: 2026-07-20.
+Last updated from local workspace scan: 2026-07-21.
 
 This document is for future AI agents, maintainers, and reviewers who need to understand what has been built so far, why the code is shaped this way, and which privacy guarantees must not be weakened. If this document and source code ever disagree, source code wins, but update this document in the same change.
 
@@ -38,6 +38,7 @@ Known current state:
 - The frontend system panel surfaces contract readiness, backend health, chain id, and the explorer link.
 - Frontend write actions are disabled until the connected wallet matches the configured deployment chain.
 - The focused Room page can create or join a public collection room when none is selected, then switches into the encrypted signal workflow.
+- The encrypted NFT signal form validates and normalizes positive whole-number `uint64` inputs in the browser, with demo presets for common judge-flow scores.
 - Hosted live URLs, explorer verification status, live timing measurements, and final judge rehearsal remain pending.
 
 ## Repository map
@@ -358,7 +359,7 @@ Important libraries:
   - Builds the CoFHE client with `createCofheConfig` and `createCofheClient`.
   - Connects CoFHE to viem public/wallet clients.
   - Calls `permits.getOrCreateSelfPermit()`.
-  - Encrypts bid strings into `Encryptable.uint64`.
+  - Validates and encrypts bid/signal strings into `Encryptable.uint64`.
   - Decrypts percentile handles with `decryptForView(..., FheTypes.Uint8)`.
 
 - `frontend/src/lib/contract.ts`
@@ -374,6 +375,7 @@ Important libraries:
   - Canonicalizes labels.
   - Computes deal ids with `keccak256(toBytes(canonicalLabel(label)))`.
   - Formats addresses.
+  - Normalizes NFT signal input separators and rejects empty, fractional, zero, or greater-than-`uint64` values before encryption.
   - Blocks private AI payload fields on the frontend.
 
 Important components:
@@ -385,7 +387,8 @@ Important components:
   - Joins by deal id.
 
 - `BidSubmissionPanel`
-  - Holds the local-only bid input.
+  - Holds the local-only NFT signal input and demo presets.
+  - Shows inline validation before the encryption action is enabled.
   - The plaintext value is passed into encryption flow, not backend.
 
 - `EncryptionVisualizer`
@@ -417,7 +420,7 @@ Frontend flow details:
 2. `NetworkGate` checks whether the wallet is on the configured app chain.
 3. `createDeal` writes `createDeal` on-chain, waits for receipt, then best-effort stores metadata in backend.
 4. `joinDeal` writes `joinDeal` on-chain, waits for receipt, then best-effort stores metadata in backend.
-5. `submitBid` calls `encryptBid`, sends only `encryptedBid` to `submitEncryptedBid`, then refreshes public deal info.
+5. `submitBid` calls `encryptBid`, which revalidates the local score, sends only `encryptedBid` to `submitEncryptedBid`, then refreshes public deal info.
 6. `triggerRanking` writes `triggerRanking` and refreshes public deal info.
 7. `revealMine` reads `getMyPercentileHandle` with the connected account and calls `decryptPercentile`.
 8. `interpretMine` sends only the local result type/value/category to backend AI.

@@ -12,6 +12,7 @@ Parity NFT is a private NFT analytics room built for FHE BUIDL Mumbai by team pr
 - Hosted frontend and backend URLs are still pending.
 - The local app shows contract readiness, configured network id, backend health, and a contract explorer link in the system panel.
 - Wallet write actions stay locked until the connected wallet matches the configured contract chain.
+- The encrypted NFT signal form now validates positive whole-number `uint64` inputs before browser encryption and includes quick demo score presets.
 
 ## What Parity does
 
@@ -36,6 +37,10 @@ The app has two working entry points:
 - Participant and submission counts.
 - Non-sensitive events.
 - Deployment metadata.
+
+## NFT signal guardrails
+
+The signal field stays local until encryption. The UI now offers cautious, base, and bullish demo presets, normalizes separators such as commas or spaces, and blocks empty, fractional, zero, non-numeric, or greater-than-`uint64` values before the CoFHE encryption step. The same validation also runs inside the CoFHE helper before creating `Encryptable.uint64`, so non-UI callers cannot bypass the browser form guard.
 
 ## Architecture
 
@@ -163,7 +168,7 @@ Fast demo path:
 1. Start the backend and frontend.
 2. Use **Home** to confirm backend health, contract address, and target chain.
 3. Open **Room** and create or join a collection room.
-4. Submit only encrypted NFT signals after the wallet is connected to the configured chain.
+4. Pick a demo score preset or enter a positive whole-number NFT signal after the wallet is connected to the configured chain.
 5. Trigger ranking at the threshold, reveal the connected wallet's own result, then run the unauthorized-read proof.
 
 Contracts:
@@ -192,7 +197,7 @@ npm test
 
 ## Testing
 
-The repo includes contract tests for deal lifecycle, encrypted bid acceptance, ranking, tie handling, ACL intent, and event privacy; backend tests for schema validation and forbidden private fields; and frontend tests for the wallet gate, encryption progress, reveal, unauthorized-read, backend fallback, and sanitized AI inspector states.
+The repo includes contract tests for deal lifecycle, encrypted bid acceptance, ranking, tie handling, ACL intent, and event privacy; backend tests for schema validation and forbidden private fields; and frontend tests for the wallet gate, NFT signal input validation, encryption progress, reveal, unauthorized-read, backend fallback, and sanitized AI inspector states.
 
 ## Benchmarks
 
@@ -224,6 +229,7 @@ The current live contract target is Sepolia. The target submission build still n
 ## Runtime guardrails
 
 - Contract writes are disabled when the wallet is disconnected, the contract address is missing, or the wallet chain does not match the configured deployment chain.
+- Local NFT signal input is normalized and rejected before encryption unless it is a positive whole-number value that fits the contract's `uint64` encrypted input.
 - The frontend submits only encrypted `InEuint64` inputs to the contract.
 - Backend metadata routes and AI routes remain outside the privacy-critical encrypted ranking path.
 - The AI payload inspector should show only public labels or the caller's already-revealed own result.

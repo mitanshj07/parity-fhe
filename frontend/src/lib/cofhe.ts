@@ -3,6 +3,7 @@ import { getChainByName, chains } from "@cofhe/sdk/chains";
 import { createCofheClient, createCofheConfig } from "@cofhe/sdk/web";
 import type { Address, Hex } from "viem";
 import { publicClient, walletClient } from "./viem";
+import { normalizeNftSignalInput } from "./validation";
 
 type StepCallback = (label: string, detail?: string) => void;
 
@@ -22,7 +23,9 @@ export async function connectedCofheClient(account: Address) {
 }
 
 export async function encryptBid(account: Address, bid: string, onStep: StepCallback) {
-  const numericBid = BigInt(bid.replace(/[,_\s]/g, ""));
+  const signal = normalizeNftSignalInput(bid);
+  if (!signal.value) throw new Error(signal.error);
+  const numericBid = BigInt(signal.value);
   const client = await connectedCofheClient(account);
   onStep("Permit ready", "Self permit exists for this account and chain");
 
