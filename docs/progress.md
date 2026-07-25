@@ -502,3 +502,36 @@
 ### Risks before next milestone
 
 - Live browser testing should still confirm the CoFHE SDK surfaces permit/encryption errors clearly after the local input passes validation.
+
+## Privacy receipt demo artifact
+
+### What now works
+
+- The focused Room view now shows a privacy receipt after a room is selected.
+- The receipt includes public room metadata, ranking status, and only the caller's own revealed rank or percentile when available.
+- The receipt explicitly omits raw NFT signals, ciphertext, cross-holder results, medians, averages, and spreads.
+- Clipboard copy has a visible fallback message when browser permissions block access.
+- Frontend tests cover active-room receipt rendering, copied receipt contents, and clipboard failure feedback.
+
+### What is still broken
+
+- Hosted frontend and backend URLs are still pending.
+- A full three-wallet Sepolia rehearsal has not been recorded in this workspace.
+
+### What is still mocked
+
+- Frontend tests use mocked room/result props and mocked clipboard access.
+- Tests do not exercise live wallet permits, browser CoFHE encryption, or public network transactions.
+
+### What is live
+
+- Local frontend implementation and tests.
+- Sepolia contract metadata remains configured for `0x56e39f3fea48c10896799f8f3d23e1b91749090b`.
+
+### Deviations from the original prompt
+
+- None. This adds a demo-sharing artifact without changing the encrypted contract path or backend/AI payloads.
+
+### Risks before next milestone
+
+- Live demo rehearsal should confirm the copied receipt text is readable in the target screen-share/chat surface.

@@ -13,6 +13,7 @@ Parity NFT is a private NFT analytics room built for FHE BUIDL Mumbai by team pr
 - The local app shows contract readiness, configured network id, backend health, and a contract explorer link in the system panel.
 - Wallet write actions stay locked until the connected wallet matches the configured contract chain.
 - The encrypted NFT signal form now validates positive whole-number `uint64` inputs before browser encryption and includes quick demo score presets.
+- The Room view can generate a copyable privacy receipt with public room metadata plus only the caller's locally revealed result.
 
 ## What Parity does
 
@@ -21,7 +22,7 @@ Holders create or join a public collection signal, encrypt their private NFT val
 The app has two working entry points:
 
 - **Home** is the full judge-facing walkthrough with wallet, network, system status, proof panels, and demo helpers.
-- **Room** is the focused execution view. It now includes room setup controls when no collection is active, then switches into bid submission, encrypted computation, result reveal, unauthorized-read proof, and audit refresh.
+- **Room** is the focused execution view. It now includes room setup controls when no collection is active, then switches into bid submission, encrypted computation, result reveal, unauthorized-read proof, audit refresh, and a sanitized privacy receipt.
 
 ## What is encrypted
 
@@ -41,6 +42,10 @@ The app has two working entry points:
 ## NFT signal guardrails
 
 The signal field stays local until encryption. The UI now offers cautious, base, and bullish demo presets, normalizes separators such as commas or spaces, and blocks empty, fractional, zero, non-numeric, or greater-than-`uint64` values before the CoFHE encryption step. The same validation also runs inside the CoFHE helper before creating `Encryptable.uint64`, so non-UI callers cannot bypass the browser form guard.
+
+## Privacy receipts
+
+The Room view now produces a judge-friendly receipt after a room is selected. It includes only public coordination metadata, ranking status, and the connected wallet's own revealed rank or percentile when available. The receipt explicitly omits raw NFT signals, ciphertext, cross-holder results, medians, averages, and spreads, and it is copied from the browser UI only.
 
 ## Architecture
 
@@ -131,8 +136,9 @@ AI routes accept public label strings or the requester's already-revealed own ra
 5. Watch client-side encryption progress and submit ciphertext on-chain.
 6. Trigger ranking when the threshold reaches `3/3`.
 7. Reveal only each wallet's own percentile.
-8. Run the unauthorized-read panel from Holder B against Holder A and show the ACL/permit failure.
-9. Show the Supabase and AI proof panels to demonstrate no private valuation data entered those layers.
+8. Copy the Room privacy receipt to show a shareable summary without private signal data.
+9. Run the unauthorized-read panel from Holder B against Holder A and show the ACL/permit failure.
+10. Show the Supabase and AI proof panels to demonstrate no private valuation data entered those layers.
 
 ## Local development
 
@@ -169,7 +175,7 @@ Fast demo path:
 2. Use **Home** to confirm backend health, contract address, and target chain.
 3. Open **Room** and create or join a collection room.
 4. Pick a demo score preset or enter a positive whole-number NFT signal after the wallet is connected to the configured chain.
-5. Trigger ranking at the threshold, reveal the connected wallet's own result, then run the unauthorized-read proof.
+5. Trigger ranking at the threshold, reveal the connected wallet's own result, copy the privacy receipt, then run the unauthorized-read proof.
 
 Contracts:
 
@@ -231,6 +237,7 @@ The current live contract target is Sepolia. The target submission build still n
 - Contract writes are disabled when the wallet is disconnected, the contract address is missing, or the wallet chain does not match the configured deployment chain.
 - Local NFT signal input is normalized and rejected before encryption unless it is a positive whole-number value that fits the contract's `uint64` encrypted input.
 - The frontend submits only encrypted `InEuint64` inputs to the contract.
+- Privacy receipts include only public room metadata and the caller-owned revealed result; they do not include raw signals, ciphertext, aggregates, or cross-holder results.
 - Backend metadata routes and AI routes remain outside the privacy-critical encrypted ranking path.
 - The AI payload inspector should show only public labels or the caller's already-revealed own result.
 

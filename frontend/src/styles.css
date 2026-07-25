@@ -674,6 +674,10 @@ a { color: var(--accent); text-decoration: none; }
   animation: gradientText 3s ease-in-out infinite alternate;
 }
 
+.privacyReceiptPanel {
+  min-height: 320px;
+}
+
 /* ── Section Header ───────────────────────────────────────────────── */
 .sectionHeader {
   display: flex;
@@ -1283,6 +1287,23 @@ tbody tr:hover td {
   min-height: 170px;
   color: var(--lime);
   text-shadow: 0 0 8px var(--lime-dim);
+}
+
+.receiptBox {
+  display: block;
+  max-height: 260px;
+  margin-top: 14px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(6, 182, 212, 0.14);
+  background: rgba(0, 0, 0, 0.32);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
 }
 
 /* ── Script List ──────────────────────────────────────────────────── */

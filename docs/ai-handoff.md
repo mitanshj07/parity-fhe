@@ -1,6 +1,6 @@
 # Parity AI Handoff
 
-Last updated from local workspace scan: 2026-07-21.
+Last updated from local workspace scan: 2026-07-25.
 
 This document is for future AI agents, maintainers, and reviewers who need to understand what has been built so far, why the code is shaped this way, and which privacy guarantees must not be weakened. If this document and source code ever disagree, source code wins, but update this document in the same change.
 
@@ -39,6 +39,7 @@ Known current state:
 - Frontend write actions are disabled until the connected wallet matches the configured deployment chain.
 - The focused Room page can create or join a public collection room when none is selected, then switches into the encrypted signal workflow.
 - The encrypted NFT signal form validates and normalizes positive whole-number `uint64` inputs in the browser, with demo presets for common judge-flow scores.
+- The focused Room page generates a copyable privacy receipt from public room metadata and the caller-owned revealed result only.
 - Hosted live URLs, explorer verification status, live timing measurements, and final judge rehearsal remain pending.
 
 ## Repository map
@@ -339,7 +340,7 @@ Pages:
 - `frontend/src/pages/DealRoom.tsx`
   - Focused room view.
   - Before a deal is selected, it shows setup blockers plus create/join controls for public collection metadata.
-  - After a deal is selected, it shows the encrypted bid, computation, result reveal, unauthorized-read, and audit panels.
+  - After a deal is selected, it shows the encrypted bid, computation, result reveal, unauthorized-read, audit, and privacy receipt panels.
 
 - `frontend/src/pages/PrivacyProof.tsx`
   - Explains who sees what, metadata-only schema, event privacy, and sanitized AI payloads.
@@ -407,6 +408,10 @@ Important components:
 
 - `AiPayloadInspector`
   - Displays the sanitized payload used by AI helpers.
+
+- `PrivacyReceiptPanel`
+  - Builds a copyable demo receipt from public room metadata and the caller's own revealed result.
+  - Explicitly omits raw NFT signals, ciphertext, cross-holder results, medians, averages, and spreads.
 
 - `AuditTimeline`
   - Displays local audit entries and optional non-sensitive contract events.
@@ -541,6 +546,7 @@ Frontend tests cover:
 - Deal info display without bid leakage.
 - AI payload inspector without private values.
 - Focused Room setup and active-room states.
+- Focused Room sanitized privacy receipt rendering, copy contents, and clipboard fallback.
 - Encryption progress UI.
 - Operation status error and transaction hash display.
 - Unauthorized read denied state.

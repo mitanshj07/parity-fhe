@@ -8,6 +8,7 @@ import { DealTagJoiner } from "../components/DealTagJoiner";
 import { EncryptionVisualizer } from "../components/EncryptionVisualizer";
 import { GlowCard } from "../components/GlowCard";
 import { OperationStatusPanel } from "../components/OperationStatusPanel";
+import { PrivacyReceiptPanel } from "../components/PrivacyReceiptPanel";
 import { ResultReveal } from "../components/ResultReveal";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { UnauthorizedReadDebugger } from "../components/UnauthorizedReadDebugger";
@@ -125,6 +126,9 @@ export function DealRoomPage({
         </ScrollReveal>
         <ScrollReveal delay={490}>
           <AuditTimeline events={auditEvents} disabled={disabled || !deal} onRefresh={onRefreshAudit} />
+        </ScrollReveal>
+        <ScrollReveal delay={560}>
+          <PrivacyReceiptPanel deal={deal} result={result} />
         </ScrollReveal>
       </section>
     </main>
