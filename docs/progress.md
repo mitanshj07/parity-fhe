@@ -535,3 +535,36 @@
 ### Risks before next milestone
 
 - Live demo rehearsal should confirm the copied receipt text is readable in the target screen-share/chat surface.
+
+## Room join id guardrails
+
+### What now works
+
+- The Room join form trims pasted ids and validates them before enabling the join action.
+- Join now requires a public `0x`-prefixed 32-byte hex room id, matching the contract's `bytes32` deal id input.
+- Malformed, non-hex, short, or long room ids are blocked in the browser before any wallet prompt or contract call.
+- `frontend/src/lib/validation.ts` centralizes room-id validation alongside label and NFT signal validation.
+- Focused frontend tests cover accepted trimmed ids, invalid room-id blocking, and the Room setup flow still rendering correctly.
+- Verified on 2026-07-26 with `npm run preflight`, `npm run build`, `npm test`, `npm run typecheck`, and `npm run lint`.
+
+### What is still broken
+
+- Hosted frontend and backend URLs are still pending.
+- A full three-wallet Sepolia rehearsal has not been recorded in this workspace.
+
+### What is still mocked
+
+- Frontend tests mock callbacks and do not exercise a real injected wallet or public network transaction.
+
+### What is live
+
+- Local frontend implementation and tests.
+- Sepolia contract metadata remains configured for `0x56e39f3fea48c10896799f8f3d23e1b91749090b`.
+
+### Deviations from the original prompt
+
+- None. This is a browser UX guard around public room metadata and does not change the encrypted contract path.
+
+### Risks before next milestone
+
+- Live demo rehearsal should still confirm pasted room ids from explorer/log surfaces are easy for judges to copy without hidden formatting.

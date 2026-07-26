@@ -45,3 +45,25 @@ export function normalizeNftSignalInput(input: string) {
 
   return { value: numericValue.toString(), error: undefined };
 }
+
+export function normalizeRoomIdInput(input: string) {
+  const normalized = input.trim();
+
+  if (!normalized) {
+    return { value: undefined, error: undefined };
+  }
+
+  if (!normalized.startsWith("0x")) {
+    return { value: undefined, error: "Room ID must start with 0x." };
+  }
+
+  if (!/^0x[0-9a-fA-F]+$/.test(normalized)) {
+    return { value: undefined, error: "Room ID can contain only hex characters." };
+  }
+
+  if (normalized.length !== 66) {
+    return { value: undefined, error: "Room ID must be a 32-byte hex value." };
+  }
+
+  return { value: normalized as Hex, error: undefined };
+}
