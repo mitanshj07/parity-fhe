@@ -10,6 +10,7 @@ import { GlowCard } from "../components/GlowCard";
 import { OperationStatusPanel } from "../components/OperationStatusPanel";
 import { PrivacyReceiptPanel } from "../components/PrivacyReceiptPanel";
 import { ResultReveal } from "../components/ResultReveal";
+import { RoomProgressPanel } from "../components/RoomProgressPanel";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { UnauthorizedReadDebugger } from "../components/UnauthorizedReadDebugger";
 
@@ -60,6 +61,9 @@ export function DealRoomPage({
         </ScrollReveal>
         <ScrollReveal delay={70}>
           <OperationStatusPanel operation={operation} />
+        </ScrollReveal>
+        <ScrollReveal delay={100}>
+          <RoomProgressPanel deal={deal} result={result} />
         </ScrollReveal>
         {!deal ? (
           <>

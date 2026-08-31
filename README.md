@@ -14,6 +14,7 @@ Parity NFT is a private NFT analytics room built for FHE BUIDL Mumbai by team pr
 - Wallet write actions stay locked until the connected wallet matches the configured contract chain.
 - The encrypted NFT signal form now validates positive whole-number `uint64` inputs before browser encryption and includes quick demo score presets.
 - The Room join form validates pasted room ids as public 32-byte hex values before any wallet or contract call.
+- The Room view now includes a privacy-safe demo progress checklist that points judges to the next action using only public room counts and the caller-owned reveal state.
 - The Room view can generate a copyable privacy receipt with public room metadata plus only the caller's locally revealed result.
 
 ## What Parity does
@@ -24,6 +25,7 @@ The app has two working entry points:
 
 - **Home** is the full judge-facing walkthrough with wallet, network, system status, proof panels, and demo helpers.
 - **Room** is the focused execution view. It now includes room setup controls when no collection is active, validates pasted public room ids before joining, then switches into bid submission, encrypted computation, result reveal, unauthorized-read proof, audit refresh, and a sanitized privacy receipt.
+- The Room progress checklist gives the demo operator a live next-step cue without reading or exporting raw valuation signals, ciphertext, cross-holder results, or aggregates.
 
 ## What is encrypted
 
@@ -47,6 +49,10 @@ The signal field stays local until encryption. The UI now offers cautious, base,
 ## Privacy receipts
 
 The Room view now produces a judge-friendly receipt after a room is selected. It includes only public coordination metadata, ranking status, and the connected wallet's own revealed rank or percentile when available. The receipt explicitly omits raw NFT signals, ciphertext, cross-holder results, medians, averages, and spreads, and it is copied from the browser UI only.
+
+## Demo progress checklist
+
+The Room view shows six milestones for a live judge flow: room selection, cohort threshold, encrypted signal threshold, ranking, own-result reveal, and receipt readiness. The progress state is derived from public room metadata plus the connected wallet's own local reveal state; it does not introduce any backend call, database column, AI payload, or public contract read for private bid/result data.
 
 ## Room join guardrails
 
@@ -178,7 +184,7 @@ Fast demo path:
 
 1. Start the backend and frontend.
 2. Use **Home** to confirm backend health, contract address, and target chain.
-3. Open **Room** and create or join a collection room.
+3. Open **Room** and create or join a collection room while following the demo progress checklist.
 4. Paste only a full public `bytes32` room id when joining an existing room.
 5. Pick a demo score preset or enter a positive whole-number NFT signal after the wallet is connected to the configured chain.
 6. Trigger ranking at the threshold, reveal the connected wallet's own result, copy the privacy receipt, then run the unauthorized-read proof.

@@ -212,6 +212,7 @@
 - `npm run test` passes.
 - `npm run typecheck` passes.
 - `npm run lint` passes.
+- `npm run preflight` passes.
 
 ### What is still broken
 
@@ -257,6 +258,34 @@
 ### Deviations from the original prompt
 
 - None for this milestone.
+
+## Room demo progress checklist
+
+### What now works
+
+- The Room page shows a six-step progress checklist for room selection, cohort threshold, encrypted signal threshold, ranking, own-result reveal, and receipt readiness.
+- The checklist exposes an accessible progressbar and next-action cue for demo operators.
+- Progress derives only from public room counts and the connected wallet's own revealed result state.
+
+### What is still broken
+
+- Hosted frontend and backend URLs are still pending.
+
+### What is still mocked
+
+- Frontend tests mock room state and revealed-result state; they do not run a real wallet or CoFHE browser decrypt.
+
+### What is live
+
+- Local frontend component and tests.
+
+### Deviations from the original prompt
+
+- None for this milestone.
+
+### Risks before next milestone
+
+- A live three-wallet rehearsal should confirm the checklist timing and copy match real Sepolia transaction latency.
 
 ## Focused Room setup flow
 
